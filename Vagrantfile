@@ -41,5 +41,7 @@ Vagrant.configure("2") do |config|
       vb.memory = 256
     end
     cliente.vm.provision "shell", name: "config-cliente", path: "config/cliente.sh"
+    # Ultima provision: el script de autocomprobacion
+    cliente.vm.provision "shell", name: "test", inline: "bash /vagrant/test.sh"
   end
 end

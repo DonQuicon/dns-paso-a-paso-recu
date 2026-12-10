@@ -7,6 +7,8 @@ export DEBIAN_FRONTEND=noninteractive
 # validar la sintaxis de los ficheros que hay en /vagrant/files
 apt-get update -q
 apt-get install -y -q dnsutils bind9utils
+# named-checkconf comprueba que exista el "directory" de las options
+mkdir -p /var/cache/bind
 
 # El cliente usa nuestros DNS: primero ns1 y si falla ns2
 cat > /etc/resolv.conf <<EOF
