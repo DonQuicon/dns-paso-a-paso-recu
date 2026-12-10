@@ -1,0 +1,3 @@
+# Los scripts y ficheros de configuracion van dentro de Debian, asi que siempre con LF
+* text=auto eol=lf
+*.png binary
