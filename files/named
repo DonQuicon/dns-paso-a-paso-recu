@@ -1,0 +1,8 @@
+#
+# run resolvconf?
+RESOLVCONF=no
+
+# startup options for the server
+# -u bind -> named se ejecuta con el usuario bind, no como root
+# -4      -> solo IPv4, en clase no usamos IPv6
+OPTIONS="-u bind -4"

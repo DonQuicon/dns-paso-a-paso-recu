@@ -21,6 +21,7 @@ Vagrant.configure("2") do |config|
     ns1.vm.hostname = "ns1"
     ns1.vm.network "private_network", ip: "192.168.57.10"
     ns1.vm.provision "shell", name: "install-bind", path: "config/install-bind.sh"
+    ns1.vm.provision "shell", name: "config-ns1", path: "config/ns1.sh"
   end
 
   # Servidor DNS secundario
@@ -28,5 +29,6 @@ Vagrant.configure("2") do |config|
     ns2.vm.hostname = "ns2"
     ns2.vm.network "private_network", ip: "192.168.57.11"
     ns2.vm.provision "shell", name: "install-bind", path: "config/install-bind.sh"
+    ns2.vm.provision "shell", name: "config-ns2", path: "config/ns2.sh"
   end
 end

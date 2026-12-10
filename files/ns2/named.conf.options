@@ -1,0 +1,33 @@
+// /etc/bind/named.conf.options  ->  ns2 (servidor SECUNDARIO, 192.168.57.11)
+
+// Lista de equipos de confianza: solo ellos pueden hacer consultas recursivas
+acl confiables {
+	127.0.0.1;
+	192.168.57.0/24;	// nuestra red privada de Vagrant
+};
+
+options {
+	// Directorio de trabajo de BIND (cache)
+	directory "/var/cache/bind";
+
+	// Igual que el primario, lo externo se reenvia a 1.1.1.1
+	forwarders {
+		1.1.1.1;
+	};
+
+	// El secundario no le pasa la zona a nadie
+	allow-transfer { none; };
+
+	// Escuchamos en el puerto 53 de localhost y de la IP de la red privada
+	listen-on port 53 { 127.0.0.1; 192.168.57.11; };
+
+	// Recursion activada, pero solo para los equipos de la ACL
+	recursion yes;
+	allow-recursion { confiables; };
+
+	// Validacion DNSSEC con las claves que trae BIND
+	dnssec-validation auto;
+
+	// No usamos IPv6
+	// listen-on-v6 { any; };
+};
