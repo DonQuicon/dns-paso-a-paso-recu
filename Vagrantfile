@@ -1,0 +1,30 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+#
+# Practica DNS (recuperacion) - José Enrique Castillo Goñi
+# Dos servidores BIND9 en la red privada 192.168.57.0/24:
+#   ns1 -> 192.168.57.10 (primario / master)
+#   ns2 -> 192.168.57.11 (secundario / slave)
+
+Vagrant.configure("2") do |config|
+  # Debian 12 (bookworm), la caja que usamos en clase
+  config.vm.box = "debian/bookworm64"
+
+  # Con poca RAM van sobradas para BIND
+  config.vm.provider "virtualbox" do |vb|
+    vb.memory = 512
+    vb.cpus = 1
+  end
+
+  # Servidor DNS primario
+  config.vm.define "ns1" do |ns1|
+    ns1.vm.hostname = "ns1"
+    ns1.vm.network "private_network", ip: "192.168.57.10"
+  end
+
+  # Servidor DNS secundario
+  config.vm.define "ns2" do |ns2|
+    ns2.vm.hostname = "ns2"
+    ns2.vm.network "private_network", ip: "192.168.57.11"
+  end
+end
