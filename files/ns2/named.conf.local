@@ -1,0 +1,21 @@
+//
+// /etc/bind/named.conf.local  ->  ns2 (SECUNDARIO)
+// ns2 no tiene los ficheros de zona, se los pide a ns1 (192.168.57.10)
+//
+
+// Zona directa, copia del maestro
+zone "enrique.test" {
+	type slave;
+	file "/var/lib/bind/enrique.test.dns";
+	masters { 192.168.57.10; };
+	// Guardamos la copia en texto para poder leerla (por defecto es binario)
+	masterfile-format text;
+};
+
+// Zona inversa, copia del maestro
+zone "57.168.192.in-addr.arpa" {
+	type slave;
+	file "/var/lib/bind/enrique.test.rev";
+	masters { 192.168.57.10; };
+	masterfile-format text;
+};
