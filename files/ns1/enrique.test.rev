@@ -1,0 +1,21 @@
+;
+; Zona inversa 57.168.192.in-addr.arpa  (/var/lib/bind/enrique.test.rev en ns1)
+;
+$TTL	86400
+@	IN	SOA	ns1.enrique.test. admin.enrique.test. (
+		2026121001	; Serial (AAAAMMDD + version)
+		3600		; Refresh
+		1800		; Retry
+		604800		; Expire
+		86400 )		; Negative Cache TTL
+;
+; Servidores de nombres
+@	IN	NS	ns1.enrique.test.
+@	IN	NS	ns2.enrique.test.
+
+; Registros PTR: ultimo octeto de la IP -> nombre completo
+10	IN	PTR	ns1.enrique.test.
+11	IN	PTR	ns2.enrique.test.
+100	IN	PTR	server1.enrique.test.
+101	IN	PTR	server2.enrique.test.
+102	IN	PTR	mail.enrique.test.

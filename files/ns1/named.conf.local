@@ -1,0 +1,24 @@
+//
+// /etc/bind/named.conf.local  ->  ns1 (PRIMARIO)
+// Aqui declaramos las zonas de las que ns1 es maestro
+//
+
+// Zona directa: nombre -> IP
+zone "enrique.test" {
+	type master;
+	file "/var/lib/bind/enrique.test.dns";
+	// Avisamos a ns2 cuando cambie la zona para que se la vuelva a pedir
+	notify yes;
+	also-notify { 192.168.57.11; };
+	// Solo ns2 puede hacer la transferencia (AXFR)
+	allow-transfer { 192.168.57.11; };
+};
+
+// Zona inversa: IP -> nombre (red 192.168.57.0/24)
+zone "57.168.192.in-addr.arpa" {
+	type master;
+	file "/var/lib/bind/enrique.test.rev";
+	notify yes;
+	also-notify { 192.168.57.11; };
+	allow-transfer { 192.168.57.11; };
+};

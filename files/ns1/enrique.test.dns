@@ -1,0 +1,27 @@
+;
+; Zona directa enrique.test  (/var/lib/bind/enrique.test.dns en ns1)
+;
+$TTL	86400
+@	IN	SOA	ns1.enrique.test. admin.enrique.test. (
+		2026121001	; Serial (AAAAMMDD + version)
+		3600		; Refresh: cada cuanto ns2 comprueba si hay cambios
+		1800		; Retry: si falla, reintenta a los 30 min
+		604800		; Expire: ns2 deja de responder si en 1 semana no contacta con ns1
+		86400 )		; Negative Cache TTL
+;
+; Servidores de nombres de la zona
+@	IN	NS	ns1.enrique.test.
+@	IN	NS	ns2.enrique.test.
+
+; Servidor de correo del dominio (prioridad 10)
+@	IN	MX	10	mail.enrique.test.
+
+; Registros A
+ns1	IN	A	192.168.57.10
+ns2	IN	A	192.168.57.11
+server1	IN	A	192.168.57.100
+server2	IN	A	192.168.57.101
+mail	IN	A	192.168.57.102
+
+; Alias: www es server1
+www	IN	CNAME	server1.enrique.test.
