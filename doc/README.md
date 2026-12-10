@@ -43,7 +43,7 @@ Cada registro A tiene su PTR en la zona inversa. Los dos servidores reenvían a 
 
 ## 2. Repositorio y estructura de carpetas
 
-He creado el repositorio privado `dns-paso-a-paso-recu` en GitHub con un `README.md` y un `.gitignore` que excluye la carpeta `.vagrant/`. También he añadido un `.gitattributes` para que los scripts y ficheros de configuración se guarden siempre con saltos de línea LF. Como trabajo desde Windows, si se colara un CRLF, bash y BIND fallarían dentro de Debian.
+He creado el repositorio `dns-paso-a-paso-recu` en GitHub (al principio privado, como se ve en la captura, y después público para la entrega) con un `README.md` y un `.gitignore` que excluye la carpeta `.vagrant/`. También he añadido un `.gitattributes` para que los scripts y ficheros de configuración se guarden siempre con saltos de línea LF. Como trabajo desde Windows, si se colara un CRLF, bash y BIND fallarían dentro de Debian.
 
 ![Repositorio creado](img/01-repositorio.png)
 
